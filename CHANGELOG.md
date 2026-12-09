@@ -24,6 +24,32 @@ All notable changes to this project are documented in this file.
 
 - Nothing.
 
+## 1.1.0 - 2026-12-09
+
+### Release Notes for [1.1.0](https://github.com/LM-Commons/lmc-rbac-mezzio/milestone/3)
+
+Feature release (minor)
+
+### 1.1.0
+
+- Total issues resolved: **2**
+- Total pull requests resolved: **3**
+- Total contributors: **2**
+
+### Documentation
+
+ - [41: Added CHANGELOG file](https://github.com/LM-Commons/lmc-rbac-mezzio/pull/41) thanks to @visto9259
+
+### Enhancement
+
+ - [38: Added support for PHP 8.6](https://github.com/LM-Commons/lmc-rbac-mezzio/pull/38) thanks to @visto9259
+
+### QA
+
+ - [36: Upgrade psalm](https://github.com/LM-Commons/lmc-rbac-mezzio/issues/36) thanks to @visto9259
+
+ - [29: Merge release 1.0.1 into 1.1.x](https://github.com/LM-Commons/lmc-rbac-mezzio/pull/29) thanks to @github-actions[bot]
+
 ## 1.0.1 - 2026-05-13
 
 ##### Release Notes for [1.0.1](https://github.com/LM-Commons/lmc-rbac-mezzio/milestone/2)
