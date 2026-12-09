@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="6.16.1@f1f5de594dc76faf8784e02d3dc4716c91c6f6ac">
+<files psalm-version="7.33.0@ae74e93a61ed197863932f08627f64735b2d9df6">
   <file src="src/Guard/GuardPluginManager.php">
     <MissingOverrideAttribute>
       <code><![CDATA[public function validate($instance): void]]></code>
@@ -102,29 +102,16 @@
     <ClassMustBeFinal>
       <code><![CDATA[RecursiveRoleIterator]]></code>
     </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function getChildren(): ?RecursiveRoleIterator]]></code>
-      <code><![CDATA[public function hasChildren(): bool]]></code>
-      <code><![CDATA[public function valid(): bool]]></code>
-    </MissingOverrideAttribute>
-    <MissingTemplateParam>
-      <code><![CDATA[RecursiveIterator]]></code>
+    <ImmutableDependency>
+      <code><![CDATA[ArrayIterator]]></code>
       <code><![CDATA[RecursiveRoleIterator]]></code>
-    </MissingTemplateParam>
-    <MixedArgument>
-      <code><![CDATA[$this->current()->getChildren()]]></code>
-    </MixedArgument>
-    <MixedMethodCall>
-      <code><![CDATA[getChildren]]></code>
-    </MixedMethodCall>
+      <code><![CDATA[RecursiveRoleIterator]]></code>
+    </ImmutableDependency>
   </file>
   <file src="src/Role/RecursiveRoleIteratorStrategy.php">
     <ClassMustBeFinal>
       <code><![CDATA[RecursiveRoleIteratorStrategy]]></code>
     </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function getRolesIterator(iterable $roles): Traversable]]></code>
-    </MissingOverrideAttribute>
   </file>
   <file src="src/Service/RoleService.php">
     <MissingOverrideAttribute>
@@ -211,33 +198,6 @@
       <code><![CDATA[$container]]></code>
       <code><![CDATA[$container]]></code>
     </UnusedClosureParam>
-  </file>
-  <file src="test/Guard/RouteGuardTest.php">
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testRulesRouteGuard]]></code>
-      <code><![CDATA[testRulesRouteGuard]]></code>
-      <code><![CDATA[testRulesRouteGuard]]></code>
-      <code><![CDATA[testRulesRouteGuard]]></code>
-      <code><![CDATA[testRulesRouteGuard]]></code>
-    </PossiblyInvalidArgument>
-  </file>
-  <file src="test/Guard/RoutePermissionsGuardFactoryTest.php">
-    <MixedReturnStatement>
-      <code><![CDATA[array]]></code>
-    </MixedReturnStatement>
-  </file>
-  <file src="test/Guard/RoutePermissionsGuardTest.php">
-    <MixedReturnStatement>
-      <code><![CDATA[array]]></code>
-    </MixedReturnStatement>
-  </file>
-  <file src="test/Service/RoleServiceTest.php">
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testMatchIdentityRoles]]></code>
-      <code><![CDATA[testMatchIdentityRoles]]></code>
-      <code><![CDATA[testMatchIdentityRoles]]></code>
-      <code><![CDATA[testMatchIdentityRoles]]></code>
-    </PossiblyInvalidArgument>
   </file>
   <file src="test/Util/ServiceManagerFactory.php">
     <MixedArgumentTypeCoercion>

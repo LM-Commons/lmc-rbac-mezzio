@@ -14,8 +14,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerExceptionInterface;
 
-use function count;
-
 #[CoversClass(OptionsFactory::class)]
 final class OptionsFactoryTest extends TestCase
 {
@@ -32,8 +30,8 @@ final class OptionsFactoryTest extends TestCase
         $factory = new OptionsFactory();
         $options = $factory($serviceManager);
 
-        $this->assertEquals(0, count($options->getGuards()));
-        $this->assertEquals(GuardInterface::POLICY_ALLOW, $options->getProtectionPolicy());
+        $this->assertCount(0, $options->getGuards());
+        $this->assertSame(GuardInterface::POLICY_ALLOW, $options->getProtectionPolicy());
         $this->assertInstanceOf(RedirectStrategyOptions::class, $options->getRedirectStrategyOptions());
         $this->assertInstanceOf(UnauthorizedStrategyOptions::class, $options->getUnauthorizedStrategyOptions());
     }

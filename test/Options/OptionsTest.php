@@ -21,7 +21,7 @@ final class OptionsTest extends TestCase
     {
         $options = ServiceManagerFactory::getServiceManager()->get(Options::class);
 
-        $this->assertEquals(GuardInterface::POLICY_ALLOW, $options->getProtectionPolicy());
+        $this->assertSame(GuardInterface::POLICY_ALLOW, $options->getProtectionPolicy());
         $this->assertIsArray($options->getGuards());
         $this->assertIsArray($options->getStrategies());
         $this->assertIsArray($options->getGuardManager());
@@ -44,12 +44,12 @@ final class OptionsTest extends TestCase
         ]);
         $options->setGuards(['foo' => 'bar']);
         $this->assertEquals(['foo' => 'bar'], $options->getGuards());
-        $this->assertEquals('bar', $options->getGuardOptions('foo'));
+        $this->assertSame('bar', $options->getGuardOptions('foo'));
         $this->assertEquals([], $options->getGuardOptions('baz'));
         $options->setStrategies(['foo']);
         $this->assertEquals(['foo'], $options->getStrategies());
         $options->setProtectionPolicy('deny');
-        $this->assertEquals('deny', $options->getProtectionPolicy());
+        $this->assertSame('deny', $options->getProtectionPolicy());
         $this->assertInstanceOf(UnauthorizedStrategyOptions::class, $options->getUnauthorizedStrategyOptions());
         $this->assertInstanceOf(RedirectStrategyOptions::class, $options->getRedirectStrategyOptions());
         $options->setExceptionCodes(['foo']);

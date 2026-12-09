@@ -15,7 +15,7 @@ final class UnauthorizedStrategyOptionsTest extends TestCase
     {
         $unauthorizedStrategyOptions = new UnauthorizedStrategyOptions();
 
-        $this->assertEquals('error::403', $unauthorizedStrategyOptions->getTemplate());
+        $this->assertSame('error::403', $unauthorizedStrategyOptions->getTemplate());
     }
 
     public function testSettersAndGetters(): void
@@ -24,6 +24,6 @@ final class UnauthorizedStrategyOptionsTest extends TestCase
             'template' => 'error/unauthorized',
         ]);
 
-        $this->assertEquals('error/unauthorized', $unauthorizedStrategyOptions->getTemplate());
+        $this->assertSame('error/unauthorized', $unauthorizedStrategyOptions->getTemplate());
     }
 }

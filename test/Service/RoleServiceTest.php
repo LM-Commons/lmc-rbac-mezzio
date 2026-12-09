@@ -35,7 +35,7 @@ use PHPUnit\Framework\TestCase;
 final class RoleServiceTest extends TestCase
 {
     /**
-     * @return iterable<array-key, array<array-key, mixed>>
+     * @return list<array{rolesConfig: array, identityRoles: array, rolesToCheck: array, doesMatch: bool}>
      */
     public static function roleProvider(): array
     {
@@ -224,6 +224,6 @@ final class RoleServiceTest extends TestCase
 
         $roleService = new RoleService($baseRoleService, new RecursiveRoleIteratorStrategy());
 
-        $this->assertEquals($doesMatch, $roleService->matchIdentityRoles($identity, $rolesToCheck));
+        $this->assertSame($doesMatch, $roleService->matchIdentityRoles($identity, $rolesToCheck));
     }
 }

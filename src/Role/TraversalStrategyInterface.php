@@ -10,7 +10,7 @@ use Traversable;
 interface TraversalStrategyInterface
 {
     /**
-     * @param Traversable|RoleInterface[] $roles
+     * @param iterable<array-key, RoleInterface> $roles
      */
     public function getRolesIterator(iterable $roles): Traversable;
 }

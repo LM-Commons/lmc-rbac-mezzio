@@ -16,10 +16,10 @@ final class RedirectStrategyOptionsTest extends TestCase
         $redirectStrategyOptions = new RedirectStrategyOptions();
 
         $this->assertTrue($redirectStrategyOptions->getRedirectWhenConnected());
-        $this->assertEquals('login', $redirectStrategyOptions->getRedirectToRouteDisconnected());
-        $this->assertEquals('home', $redirectStrategyOptions->getRedirectToRouteConnected());
+        $this->assertSame('login', $redirectStrategyOptions->getRedirectToRouteDisconnected());
+        $this->assertSame('home', $redirectStrategyOptions->getRedirectToRouteConnected());
         $this->assertTrue($redirectStrategyOptions->getAppendPreviousUri());
-        $this->assertEquals('redirectTo', $redirectStrategyOptions->getPreviousUriQueryKey());
+        $this->assertSame('redirectTo', $redirectStrategyOptions->getPreviousUriQueryKey());
     }
 
     public function testSettersAndGetters(): void
@@ -33,9 +33,9 @@ final class RedirectStrategyOptionsTest extends TestCase
         ]);
 
         $this->assertFalse($redirectStrategyOptions->getRedirectWhenConnected());
-        $this->assertEquals('foo', $redirectStrategyOptions->getRedirectToRouteConnected());
-        $this->assertEquals('bar', $redirectStrategyOptions->getRedirectToRouteDisconnected());
+        $this->assertSame('foo', $redirectStrategyOptions->getRedirectToRouteConnected());
+        $this->assertSame('bar', $redirectStrategyOptions->getRedirectToRouteDisconnected());
         $this->assertFalse($redirectStrategyOptions->getAppendPreviousUri());
-        $this->assertEquals('redirect-to', $redirectStrategyOptions->getPreviousUriQueryKey());
+        $this->assertSame('redirect-to', $redirectStrategyOptions->getPreviousUriQueryKey());
     }
 }

@@ -6,17 +6,22 @@ namespace Lmc\Rbac\Mezzio\Role;
 
 use ArrayIterator;
 use Laminas\Permissions\Rbac\RoleInterface;
+use Override;
 use RecursiveIterator;
 use Traversable;
 
 use function iterator_to_array;
 
+/**
+ * @extends ArrayIterator<array-key, RoleInterface>
+ * @implements RecursiveIterator<array-key, RoleInterface>
+ */
 class RecursiveRoleIterator extends ArrayIterator implements RecursiveIterator
 {
     /**
      * Override constructor to accept {@link Traversable} as well
      *
-     * @param RoleInterface[]|Traversable $roles
+     * @param iterable<array-key, RoleInterface> $roles
      */
     public function __construct(iterable $roles)
     {
@@ -27,11 +32,16 @@ class RecursiveRoleIterator extends ArrayIterator implements RecursiveIterator
         parent::__construct($roles);
     }
 
+    /**
+     * @psalm-capabilities read-props
+     */
+    #[Override]
     public function valid(): bool
     {
         return $this->current() instanceof RoleInterface;
     }
 
+    #[Override]
     public function hasChildren(): bool
     {
         $current = $this->current();
@@ -42,8 +52,14 @@ class RecursiveRoleIterator extends ArrayIterator implements RecursiveIterator
         return ! empty($current->getChildren());
     }
 
+    #[Override]
     public function getChildren(): ?RecursiveRoleIterator
     {
-        return new RecursiveRoleIterator($this->current()->getChildren());
+        $current = $this->current();
+
+        if (! $current instanceof RoleInterface) {
+            return null;
+        }
+        return new RecursiveRoleIterator($current->getChildren());
     }
 }

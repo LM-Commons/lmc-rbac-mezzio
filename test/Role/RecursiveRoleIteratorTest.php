@@ -53,7 +53,7 @@ final class RecursiveRoleIteratorTest extends TestCase
             $this->assertInstanceOf(RoleInterface::class, $role);
             $count++;
         }
-        $this->assertEquals(2, $count);
+        $this->assertSame(2, $count);
     }
 
     public function testWithInvalidChildren(): void
@@ -71,21 +71,22 @@ final class RecursiveRoleIteratorTest extends TestCase
             $this->assertInstanceOf(RoleInterface::class, $role);
             $count++;
         }
-        $this->assertEquals(2, $count);
+        $this->assertSame(2, $count);
     }
 
     public function testWithInvalidItems(): void
     {
         $roles        = [new Role('foo'), new stdClass()];
         $roleIterator = new RecursiveIteratorIterator(
+            /** @psalm-suppress InvalidArgument Deliberately passes a non-role to test that it is skipped */
             new RecursiveRoleIterator($roles),
             RecursiveIteratorIterator::SELF_FIRST
         );
-        $count        = 0;
+        $count = 0;
         foreach ($roleIterator as $role) {
             $this->assertInstanceOf(RoleInterface::class, $role);
             $count++;
         }
-        $this->assertEquals(1, $count);
+        $this->assertSame(1, $count);
     }
 }
