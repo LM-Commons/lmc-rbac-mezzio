@@ -2,7 +2,9 @@ import clsx from 'clsx';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 import Link from "@docusaurus/Link";
-import packageConfig from "../../../config/index.js";
+import {packageConfig} from "@site/projectConfig";
+import Introduction from "@site/introduction.md";
+import {discordURL} from "@site/discordUrl";
 
 export default function HomepageFeatures() {
   return (
@@ -10,18 +12,15 @@ export default function HomepageFeatures() {
       <div className="container">
         <div className="row">
             <div className={clsx("col col--8")}>
-                <Heading as="h1">Introduction</Heading>
-                <p>LM-Commons RBAC Mezzio extends on <a href="https://lm-commons.github.io/LmcRbac/">LM-Commons RBAC</a> to
-                    provide guards and strategies to implement Role-Based Access Control in Mezzio applications.
-                </p>
+                <Introduction/>
                 <Heading as="h2">Support</Heading>
                 <ul>
                     <li>File issues at <Link
-                        href={'https://github.com/LM-Commons/'+packageConfig.projectName+'/issues'}>
-                        github.com/LM-Commons/{packageConfig.projectName}/issues</Link>.
+                        href={'https://github.com/LM-Commons/'+packageConfig.packageName+'/issues'}>
+                        github.com/LM-Commons/{packageConfig.packageName}/issues</Link>.
                     </li>
                     <li>Ask questions in the <Link
-                        href="https://discord.gg/MSQZQJcS4S">LM-Commons
+                        href={discordURL}>LM-Commons
                         Discord</Link> chat.
                     </li>
                 </ul>

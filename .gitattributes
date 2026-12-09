@@ -10,5 +10,4 @@
 /autoload-dev/ export-ignore
 /docker-compose-mysql.yml export-ignore
 # Set the default behavior, in case people don't have core.autocrlf set.
-* text=auto
-*.php text eol=lf
+* text=auto eol=lf
