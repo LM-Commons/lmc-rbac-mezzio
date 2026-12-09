@@ -2,6 +2,28 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.1.1 - TBD
+
+### Added
+
+- Nothing.
+
+### Changed
+
+- Nothing.
+
+### Deprecated
+
+- Nothing.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- Nothing.
+
 ## 1.0.1 - 2026-05-13
 
 ##### Release Notes for [1.0.1](https://github.com/LM-Commons/lmc-rbac-mezzio/milestone/2)
