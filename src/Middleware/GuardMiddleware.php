@@ -15,9 +15,6 @@ use Psr\Http\Server\RequestHandlerInterface;
 
 use function assert;
 
-/**
- * @psalm-suppress PropertyNotSetInConstructor
- */
 final class GuardMiddleware implements MiddlewareInterface
 {
     public function __construct(

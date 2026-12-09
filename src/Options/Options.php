@@ -88,7 +88,7 @@ class Options extends AbstractOptions
     }
 
     /**
-     * @param iterable<string, TValue> $unauthorizedStrategyOptions
+     * @param array<string, mixed> $unauthorizedStrategyOptions
      */
     public function setUnauthorizedStrategyOptions(array $unauthorizedStrategyOptions): void
     {
@@ -110,7 +110,7 @@ class Options extends AbstractOptions
     /**
      * Set the redirect strategy options
      *
-     * @param iterable<string, TValue> $redirectStrategyOptions
+     * @param array<string, mixed> $redirectStrategyOptions
      */
     public function setRedirectStrategyOptions(array $redirectStrategyOptions): void
     {

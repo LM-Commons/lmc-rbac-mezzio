@@ -28,17 +28,17 @@ final class RoutePermissionsGuardTest extends TestCase
     {
         $authorizationService = $this->createStub(AuthorizationServiceInterface::class);
         $routeGuard           = new RoutePermissionGuard($authorizationService);
-        $this->assertEquals(GuardInterface::POLICY_ALLOW, $routeGuard->getProtectionPolicy());
+        $this->assertSame(GuardInterface::POLICY_ALLOW, $routeGuard->getProtectionPolicy());
     }
 
     public function testSetPolicyRouteGuard(): void
     {
         $authorizationService = $this->createStub(AuthorizationServiceInterface::class);
         $routeGuard           = new RoutePermissionGuard($authorizationService, [], GuardInterface::POLICY_DENY);
-        $this->assertEquals(GuardInterface::POLICY_DENY, $routeGuard->getProtectionPolicy());
+        $this->assertSame(GuardInterface::POLICY_DENY, $routeGuard->getProtectionPolicy());
 
         $routeGuard->setProtectionPolicy(GuardInterface::POLICY_ALLOW);
-        $this->assertEquals(GuardInterface::POLICY_ALLOW, $routeGuard->getProtectionPolicy());
+        $this->assertSame(GuardInterface::POLICY_ALLOW, $routeGuard->getProtectionPolicy());
     }
 
     #[DataProvider('rulesProvider')]
@@ -61,7 +61,7 @@ final class RoutePermissionsGuardTest extends TestCase
             ]);
         $routeResult->expects($this->once())->method('getMatchedRouteName')->willReturn($routeName);
         $routePermissionGuard = new RoutePermissionGuard($authorizationService, $rules, $policy);
-        self::assertEquals($isAllowed, $routePermissionGuard->isGranted($request));
+        self::assertSame($isAllowed, $routePermissionGuard->isGranted($request));
     }
 
     public static function rulesProvider(): array

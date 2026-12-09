@@ -25,17 +25,17 @@ final class RouteGuardTest extends TestCase
     {
         $roleService = $this->createStub(RoleServiceInterface::class);
         $routeGuard  = new RouteGuard($roleService);
-        $this->assertEquals(GuardInterface::POLICY_ALLOW, $routeGuard->getProtectionPolicy());
+        $this->assertSame(GuardInterface::POLICY_ALLOW, $routeGuard->getProtectionPolicy());
     }
 
     public function testSetPolicyRouteGuard(): void
     {
         $roleService = $this->createStub(RoleServiceInterface::class);
         $routeGuard  = new RouteGuard($roleService, [], GuardInterface::POLICY_DENY);
-        $this->assertEquals(GuardInterface::POLICY_DENY, $routeGuard->getProtectionPolicy());
+        $this->assertSame(GuardInterface::POLICY_DENY, $routeGuard->getProtectionPolicy());
 
         $routeGuard->setProtectionPolicy(GuardInterface::POLICY_ALLOW);
-        $this->assertEquals(GuardInterface::POLICY_ALLOW, $routeGuard->getProtectionPolicy());
+        $this->assertSame(GuardInterface::POLICY_ALLOW, $routeGuard->getProtectionPolicy());
     }
 
     #[DataProvider('rulesProvider')]
@@ -62,11 +62,11 @@ final class RouteGuardTest extends TestCase
             ]);
         $routeResult->expects($this->once())->method('getMatchedRouteName')->willReturn($routeName);
         $routeGuard = new RouteGuard($roleService, $rules, $policy);
-        self::assertEquals($isAllowed, $routeGuard->isGranted($request));
+        self::assertSame($isAllowed, $routeGuard->isGranted($request));
     }
 
     /**
-     * @return iterable<array-key, array<array-key, mixed>>
+     * @return array<string, array{routeName: string, rules: array, roles: array, policy: string, isAllowed: bool}>
      */
     public static function rulesProvider(): array
     {

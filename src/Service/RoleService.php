@@ -47,7 +47,7 @@ final class RoleService implements RoleServiceInterface
     }
 
     /**
-     * @param array|RoleInterface[] $roles
+     * @param array<array-key, RoleInterface> $roles
      * @return string[]
      */
     protected function flattenRoles(array $roles): array
